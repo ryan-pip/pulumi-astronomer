@@ -113,11 +113,9 @@ namespace RyanPip.Astronomer
     ///                 "b",
     ///                 "c",
     ///             },
-    ///         }).Apply(invoke =&gt; .ToDictionary(item =&gt; {
-    ///             var dag = item.Value;
+    ///         }).Apply(invoke =&gt; .ToDictionary(dag =&gt; {
     ///             return $"{dag}_failure";
-    ///         }, item =&gt; {
-    ///             var dag = item.Value;
+    ///         }, dag =&gt; {
     ///             return 
     ///             {
     ///                 { "name", $"{dag} DAG Failure" },

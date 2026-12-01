@@ -88,11 +88,9 @@ namespace RyanPip.Astronomer
     ///                 "platform",
     ///                 "ml",
     ///             },
-    ///         }).Apply(invoke =&gt; .ToDictionary(item =&gt; {
-    ///             var team = item.Value;
+    ///         }).Apply(invoke =&gt; .ToDictionary(team =&gt; {
     ///             return $"{team}_email";
-    ///         }, item =&gt; {
-    ///             var team = item.Value;
+    ///         }, team =&gt; {
     ///             return 
     ///             {
     ///                 { "name", $"{team} Email" },

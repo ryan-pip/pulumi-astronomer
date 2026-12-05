@@ -57,8 +57,24 @@ namespace RyanPip.Astronomer.Inputs
         [Input("dataDogSite")]
         public Input<string>? DataDogSite { get; set; }
 
+        [Input("dynatraceApiToken")]
+        private Input<string>? _dynatraceApiToken;
+
         /// <summary>
-        /// Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+        /// Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+        /// </summary>
+        public Input<string>? DynatraceApiToken
+        {
+            get => _dynatraceApiToken;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _dynatraceApiToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }

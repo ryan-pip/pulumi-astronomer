@@ -3458,6 +3458,8 @@ class EnvironmentObjectLinkOverrides(dict):
             suggest = "data_dog_api_key"
         elif key == "dataDogSite":
             suggest = "data_dog_site"
+        elif key == "dynatraceApiToken":
+            suggest = "dynatrace_api_token"
         elif key == "exporterType":
             suggest = "exporter_type"
 
@@ -3477,6 +3479,7 @@ class EnvironmentObjectLinkOverrides(dict):
                  basic_token: Optional[_builtins.str] = None,
                  data_dog_api_key: Optional[_builtins.str] = None,
                  data_dog_site: Optional[_builtins.str] = None,
+                 dynatrace_api_token: Optional[_builtins.str] = None,
                  endpoint: Optional[_builtins.str] = None,
                  exporter_type: Optional[_builtins.str] = None,
                  extra: Optional[_builtins.str] = None,
@@ -3495,7 +3498,8 @@ class EnvironmentObjectLinkOverrides(dict):
         :param _builtins.str basic_token: Override bearer token (only valid when object*type=METRICS*EXPORT)
         :param _builtins.str data_dog_api_key: Override Datadog API key (only valid when object*type=METRICS*EXPORT and exporter_type=DATADOG)
         :param _builtins.str data_dog_site: Override Datadog site (only valid when object*type=METRICS*EXPORT and exporter_type=DATADOG)
-        :param _builtins.str endpoint: Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+        :param _builtins.str dynatrace_api_token: Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+        :param _builtins.str endpoint: Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
         :param _builtins.str exporter_type: Override exporter type (only valid when object*type=METRICS*EXPORT)
         :param _builtins.str extra: Override extra JSON (only valid when object_type=CONNECTION)
         :param Mapping[str, _builtins.str] headers: Override HTTP request headers (only valid when object*type=METRICS*EXPORT)
@@ -3517,6 +3521,8 @@ class EnvironmentObjectLinkOverrides(dict):
             pulumi.set(__self__, "data_dog_api_key", data_dog_api_key)
         if data_dog_site is not None:
             pulumi.set(__self__, "data_dog_site", data_dog_site)
+        if dynatrace_api_token is not None:
+            pulumi.set(__self__, "dynatrace_api_token", dynatrace_api_token)
         if endpoint is not None:
             pulumi.set(__self__, "endpoint", endpoint)
         if exporter_type is not None:
@@ -3577,10 +3583,18 @@ class EnvironmentObjectLinkOverrides(dict):
         return pulumi.get(self, "data_dog_site")
 
     @_builtins.property
+    @pulumi.getter(name="dynatraceApiToken")
+    def dynatrace_api_token(self) -> Optional[_builtins.str]:
+        """
+        Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+        """
+        return pulumi.get(self, "dynatrace_api_token")
+
+    @_builtins.property
     @pulumi.getter
     def endpoint(self) -> Optional[_builtins.str]:
         """
-        Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+        Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
         """
         return pulumi.get(self, "endpoint")
 
@@ -10501,6 +10515,7 @@ class GetEnvironmentObjectLinkOverridesResult(dict):
                  basic_token: _builtins.str,
                  data_dog_api_key: _builtins.str,
                  data_dog_site: _builtins.str,
+                 dynatrace_api_token: _builtins.str,
                  endpoint: _builtins.str,
                  exporter_type: _builtins.str,
                  extra: _builtins.str,
@@ -10519,7 +10534,8 @@ class GetEnvironmentObjectLinkOverridesResult(dict):
         :param _builtins.str basic_token: Override bearer token (only used when object*type=METRICS*EXPORT)
         :param _builtins.str data_dog_api_key: Override Datadog API key. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
         :param _builtins.str data_dog_site: Override Datadog site (only used when object*type=METRICS*EXPORT and exporter_type=DATADOG)
-        :param _builtins.str endpoint: Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+        :param _builtins.str dynatrace_api_token: Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+        :param _builtins.str endpoint: Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
         :param _builtins.str exporter_type: Override exporter type (only used when object*type=METRICS*EXPORT)
         :param _builtins.str extra: Override extra JSON (only used when object_type=CONNECTION)
         :param Mapping[str, _builtins.str] headers: Override HTTP request headers (only used when object*type=METRICS*EXPORT)
@@ -10537,6 +10553,7 @@ class GetEnvironmentObjectLinkOverridesResult(dict):
         pulumi.set(__self__, "basic_token", basic_token)
         pulumi.set(__self__, "data_dog_api_key", data_dog_api_key)
         pulumi.set(__self__, "data_dog_site", data_dog_site)
+        pulumi.set(__self__, "dynatrace_api_token", dynatrace_api_token)
         pulumi.set(__self__, "endpoint", endpoint)
         pulumi.set(__self__, "exporter_type", exporter_type)
         pulumi.set(__self__, "extra", extra)
@@ -10584,10 +10601,18 @@ class GetEnvironmentObjectLinkOverridesResult(dict):
         return pulumi.get(self, "data_dog_site")
 
     @_builtins.property
+    @pulumi.getter(name="dynatraceApiToken")
+    def dynatrace_api_token(self) -> _builtins.str:
+        """
+        Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+        """
+        return pulumi.get(self, "dynatrace_api_token")
+
+    @_builtins.property
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+        Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
         """
         return pulumi.get(self, "endpoint")
 
@@ -10748,6 +10773,7 @@ class GetEnvironmentObjectsEnvironmentObjectResult(dict):
                  data_dog_api_key: _builtins.str,
                  data_dog_site: _builtins.str,
                  description: _builtins.str,
+                 dynatrace_api_token: _builtins.str,
                  endpoint: _builtins.str,
                  exclude_links: Sequence['outputs.GetEnvironmentObjectsEnvironmentObjectExcludeLinkResult'],
                  exporter_type: _builtins.str,
@@ -10784,7 +10810,8 @@ class GetEnvironmentObjectsEnvironmentObjectResult(dict):
         :param _builtins.str data_dog_api_key: The Datadog API key. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
         :param _builtins.str data_dog_site: The Datadog site metrics are sent to (only used when object*type=METRICS*EXPORT and exporter_type=DATADOG)
         :param _builtins.str description: The description of the environment object
-        :param _builtins.str endpoint: The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)
+        :param _builtins.str dynatrace_api_token: The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+        :param _builtins.str endpoint: The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)
         :param Sequence['GetEnvironmentObjectsEnvironmentObjectExcludeLinkArgs'] exclude_links: The excluded links for the environment object
         :param _builtins.str exporter_type: The type of exporter (only used when object*type=METRICS*EXPORT)
         :param _builtins.str extra: Extra connection details as JSON string (only used when object_type=CONNECTION)
@@ -10820,6 +10847,7 @@ class GetEnvironmentObjectsEnvironmentObjectResult(dict):
         pulumi.set(__self__, "data_dog_api_key", data_dog_api_key)
         pulumi.set(__self__, "data_dog_site", data_dog_site)
         pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "dynatrace_api_token", dynatrace_api_token)
         pulumi.set(__self__, "endpoint", endpoint)
         pulumi.set(__self__, "exclude_links", exclude_links)
         pulumi.set(__self__, "exporter_type", exporter_type)
@@ -10927,10 +10955,18 @@ class GetEnvironmentObjectsEnvironmentObjectResult(dict):
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="dynatraceApiToken")
+    def dynatrace_api_token(self) -> _builtins.str:
+        """
+        The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+        """
+        return pulumi.get(self, "dynatrace_api_token")
+
+    @_builtins.property
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)
+        The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)
         """
         return pulumi.get(self, "endpoint")
 
@@ -11462,6 +11498,7 @@ class GetEnvironmentObjectsEnvironmentObjectLinkOverridesResult(dict):
                  basic_token: _builtins.str,
                  data_dog_api_key: _builtins.str,
                  data_dog_site: _builtins.str,
+                 dynatrace_api_token: _builtins.str,
                  endpoint: _builtins.str,
                  exporter_type: _builtins.str,
                  extra: _builtins.str,
@@ -11480,7 +11517,8 @@ class GetEnvironmentObjectsEnvironmentObjectLinkOverridesResult(dict):
         :param _builtins.str basic_token: Override bearer token (only used when object*type=METRICS*EXPORT)
         :param _builtins.str data_dog_api_key: Override Datadog API key. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
         :param _builtins.str data_dog_site: Override Datadog site (only used when object*type=METRICS*EXPORT and exporter_type=DATADOG)
-        :param _builtins.str endpoint: Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+        :param _builtins.str dynatrace_api_token: Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+        :param _builtins.str endpoint: Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
         :param _builtins.str exporter_type: Override exporter type (only used when object*type=METRICS*EXPORT)
         :param _builtins.str extra: Override extra JSON (only used when object_type=CONNECTION)
         :param Mapping[str, _builtins.str] headers: Override HTTP request headers (only used when object*type=METRICS*EXPORT)
@@ -11498,6 +11536,7 @@ class GetEnvironmentObjectsEnvironmentObjectLinkOverridesResult(dict):
         pulumi.set(__self__, "basic_token", basic_token)
         pulumi.set(__self__, "data_dog_api_key", data_dog_api_key)
         pulumi.set(__self__, "data_dog_site", data_dog_site)
+        pulumi.set(__self__, "dynatrace_api_token", dynatrace_api_token)
         pulumi.set(__self__, "endpoint", endpoint)
         pulumi.set(__self__, "exporter_type", exporter_type)
         pulumi.set(__self__, "extra", extra)
@@ -11545,10 +11584,18 @@ class GetEnvironmentObjectsEnvironmentObjectLinkOverridesResult(dict):
         return pulumi.get(self, "data_dog_site")
 
     @_builtins.property
+    @pulumi.getter(name="dynatraceApiToken")
+    def dynatrace_api_token(self) -> _builtins.str:
+        """
+        Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+        """
+        return pulumi.get(self, "dynatrace_api_token")
+
+    @_builtins.property
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+        Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
         """
         return pulumi.get(self, "endpoint")
 

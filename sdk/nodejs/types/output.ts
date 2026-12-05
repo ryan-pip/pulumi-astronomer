@@ -739,7 +739,11 @@ export interface EnvironmentObjectLinkOverrides {
      */
     dataDogSite?: string;
     /**
-     * Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+     * Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+     */
+    dynatraceApiToken?: string;
+    /**
+     * Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
      */
     endpoint?: string;
     /**
@@ -2595,7 +2599,11 @@ export interface GetEnvironmentObjectLinkOverrides {
      */
     dataDogSite: string;
     /**
-     * Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+     * Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+     */
+    dynatraceApiToken: string;
+    /**
+     * Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
      */
     endpoint: string;
     /**
@@ -2699,7 +2707,11 @@ export interface GetEnvironmentObjectsEnvironmentObject {
      */
     description: string;
     /**
-     * The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)
+     * The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+     */
+    dynatraceApiToken: string;
+    /**
+     * The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)
      */
     endpoint: string;
     /**
@@ -2931,7 +2943,11 @@ export interface GetEnvironmentObjectsEnvironmentObjectLinkOverrides {
      */
     dataDogSite: string;
     /**
-     * Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+     * Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+     */
+    dynatraceApiToken: string;
+    /**
+     * Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
      */
     endpoint: string;
     /**

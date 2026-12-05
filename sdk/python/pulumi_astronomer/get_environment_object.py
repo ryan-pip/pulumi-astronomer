@@ -27,7 +27,7 @@ class GetEnvironmentObjectResult:
     """
     A collection of values returned by getEnvironmentObject.
     """
-    def __init__(__self__, auth_type=None, auth_type_id=None, auto_link_deployments=None, basic_token=None, connection_auth_type=None, created_at=None, created_by=None, data_dog_api_key=None, data_dog_site=None, description=None, endpoint=None, exclude_links=None, exporter_type=None, extra=None, headers=None, host=None, id=None, is_secret=None, labels=None, links=None, login=None, object_key=None, object_type=None, password=None, port=None, schema=None, scope=None, scope_entity_id=None, source_scope=None, source_scope_entity_id=None, type=None, updated_at=None, updated_by=None, username=None, value=None):
+    def __init__(__self__, auth_type=None, auth_type_id=None, auto_link_deployments=None, basic_token=None, connection_auth_type=None, created_at=None, created_by=None, data_dog_api_key=None, data_dog_site=None, description=None, dynatrace_api_token=None, endpoint=None, exclude_links=None, exporter_type=None, extra=None, headers=None, host=None, id=None, is_secret=None, labels=None, links=None, login=None, object_key=None, object_type=None, password=None, port=None, schema=None, scope=None, scope_entity_id=None, source_scope=None, source_scope_entity_id=None, type=None, updated_at=None, updated_by=None, username=None, value=None):
         if auth_type and not isinstance(auth_type, str):
             raise TypeError("Expected argument 'auth_type' to be a str")
         pulumi.set(__self__, "auth_type", auth_type)
@@ -58,6 +58,9 @@ class GetEnvironmentObjectResult:
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
+        if dynatrace_api_token and not isinstance(dynatrace_api_token, str):
+            raise TypeError("Expected argument 'dynatrace_api_token' to be a str")
+        pulumi.set(__self__, "dynatrace_api_token", dynatrace_api_token)
         if endpoint and not isinstance(endpoint, str):
             raise TypeError("Expected argument 'endpoint' to be a str")
         pulumi.set(__self__, "endpoint", endpoint)
@@ -215,10 +218,18 @@ class GetEnvironmentObjectResult:
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="dynatraceApiToken")
+    def dynatrace_api_token(self) -> _builtins.str:
+        """
+        The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+        """
+        return pulumi.get(self, "dynatrace_api_token")
+
+    @_builtins.property
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)
+        The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)
         """
         return pulumi.get(self, "endpoint")
 
@@ -431,6 +442,7 @@ class AwaitableGetEnvironmentObjectResult(GetEnvironmentObjectResult):
             data_dog_api_key=self.data_dog_api_key,
             data_dog_site=self.data_dog_site,
             description=self.description,
+            dynatrace_api_token=self.dynatrace_api_token,
             endpoint=self.endpoint,
             exclude_links=self.exclude_links,
             exporter_type=self.exporter_type,
@@ -492,6 +504,7 @@ def get_environment_object(id: Optional[_builtins.str] = None,
         data_dog_api_key=pulumi.get(__ret__, 'data_dog_api_key'),
         data_dog_site=pulumi.get(__ret__, 'data_dog_site'),
         description=pulumi.get(__ret__, 'description'),
+        dynatrace_api_token=pulumi.get(__ret__, 'dynatrace_api_token'),
         endpoint=pulumi.get(__ret__, 'endpoint'),
         exclude_links=pulumi.get(__ret__, 'exclude_links'),
         exporter_type=pulumi.get(__ret__, 'exporter_type'),
@@ -550,6 +563,7 @@ def get_environment_object_output(id: pulumi.Input[Optional[_builtins.str]] = No
         data_dog_api_key=pulumi.get(__response__, 'data_dog_api_key'),
         data_dog_site=pulumi.get(__response__, 'data_dog_site'),
         description=pulumi.get(__response__, 'description'),
+        dynatrace_api_token=pulumi.get(__response__, 'dynatrace_api_token'),
         endpoint=pulumi.get(__response__, 'endpoint'),
         exclude_links=pulumi.get(__response__, 'exclude_links'),
         exporter_type=pulumi.get(__response__, 'exporter_type'),

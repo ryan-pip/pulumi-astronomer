@@ -4037,9 +4037,13 @@ class EnvironmentObjectLinkOverridesArgsDict(TypedDict):
     """
     Override Datadog site (only valid when object*type=METRICS*EXPORT and exporter_type=DATADOG)
     """
+    dynatrace_api_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+    """
     endpoint: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+    Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
     """
     exporter_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4097,6 +4101,7 @@ class EnvironmentObjectLinkOverridesArgs:
                  basic_token: pulumi.Input[Optional[_builtins.str]] = None,
                  data_dog_api_key: pulumi.Input[Optional[_builtins.str]] = None,
                  data_dog_site: pulumi.Input[Optional[_builtins.str]] = None,
+                 dynatrace_api_token: pulumi.Input[Optional[_builtins.str]] = None,
                  endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  exporter_type: pulumi.Input[Optional[_builtins.str]] = None,
                  extra: pulumi.Input[Optional[_builtins.str]] = None,
@@ -4115,7 +4120,8 @@ class EnvironmentObjectLinkOverridesArgs:
         :param pulumi.Input[_builtins.str] basic_token: Override bearer token (only valid when object*type=METRICS*EXPORT)
         :param pulumi.Input[_builtins.str] data_dog_api_key: Override Datadog API key (only valid when object*type=METRICS*EXPORT and exporter_type=DATADOG)
         :param pulumi.Input[_builtins.str] data_dog_site: Override Datadog site (only valid when object*type=METRICS*EXPORT and exporter_type=DATADOG)
-        :param pulumi.Input[_builtins.str] endpoint: Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+        :param pulumi.Input[_builtins.str] dynatrace_api_token: Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+        :param pulumi.Input[_builtins.str] endpoint: Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
         :param pulumi.Input[_builtins.str] exporter_type: Override exporter type (only valid when object*type=METRICS*EXPORT)
         :param pulumi.Input[_builtins.str] extra: Override extra JSON (only valid when object_type=CONNECTION)
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: Override HTTP request headers (only valid when object*type=METRICS*EXPORT)
@@ -4137,6 +4143,8 @@ class EnvironmentObjectLinkOverridesArgs:
             pulumi.set(__self__, "data_dog_api_key", data_dog_api_key)
         if data_dog_site is not None:
             pulumi.set(__self__, "data_dog_site", data_dog_site)
+        if dynatrace_api_token is not None:
+            pulumi.set(__self__, "dynatrace_api_token", dynatrace_api_token)
         if endpoint is not None:
             pulumi.set(__self__, "endpoint", endpoint)
         if exporter_type is not None:
@@ -4213,10 +4221,22 @@ class EnvironmentObjectLinkOverridesArgs:
         pulumi.set(self, "data_dog_site", value)
 
     @_builtins.property
+    @pulumi.getter(name="dynatraceApiToken")
+    def dynatrace_api_token(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+        """
+        return pulumi.get(self, "dynatrace_api_token")
+
+    @dynatrace_api_token.setter
+    def dynatrace_api_token(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dynatrace_api_token", value)
+
+    @_builtins.property
     @pulumi.getter
     def endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+        Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
         """
         return pulumi.get(self, "endpoint")
 

@@ -7055,7 +7055,9 @@ type EnvironmentObjectLinkOverrides struct {
 	DataDogApiKey *string `pulumi:"dataDogApiKey"`
 	// Override Datadog site (only valid when object*type=METRICS*EXPORT and exporter_type=DATADOG)
 	DataDogSite *string `pulumi:"dataDogSite"`
-	// Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+	// Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+	DynatraceApiToken *string `pulumi:"dynatraceApiToken"`
+	// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
 	Endpoint *string `pulumi:"endpoint"`
 	// Override exporter type (only valid when object*type=METRICS*EXPORT)
 	ExporterType *string `pulumi:"exporterType"`
@@ -7103,7 +7105,9 @@ type EnvironmentObjectLinkOverridesArgs struct {
 	DataDogApiKey pulumi.StringPtrInput `pulumi:"dataDogApiKey"`
 	// Override Datadog site (only valid when object*type=METRICS*EXPORT and exporter_type=DATADOG)
 	DataDogSite pulumi.StringPtrInput `pulumi:"dataDogSite"`
-	// Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+	// Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+	DynatraceApiToken pulumi.StringPtrInput `pulumi:"dynatraceApiToken"`
+	// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
 	// Override exporter type (only valid when object*type=METRICS*EXPORT)
 	ExporterType pulumi.StringPtrInput `pulumi:"exporterType"`
@@ -7228,7 +7232,12 @@ func (o EnvironmentObjectLinkOverridesOutput) DataDogSite() pulumi.StringPtrOutp
 	return o.ApplyT(func(v EnvironmentObjectLinkOverrides) *string { return v.DataDogSite }).(pulumi.StringPtrOutput)
 }
 
-// Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+// Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+func (o EnvironmentObjectLinkOverridesOutput) DynatraceApiToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EnvironmentObjectLinkOverrides) *string { return v.DynatraceApiToken }).(pulumi.StringPtrOutput)
+}
+
+// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
 func (o EnvironmentObjectLinkOverridesOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EnvironmentObjectLinkOverrides) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
@@ -7357,7 +7366,17 @@ func (o EnvironmentObjectLinkOverridesPtrOutput) DataDogSite() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
-// Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+// Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+func (o EnvironmentObjectLinkOverridesPtrOutput) DynatraceApiToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EnvironmentObjectLinkOverrides) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DynatraceApiToken
+	}).(pulumi.StringPtrOutput)
+}
+
+// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
 func (o EnvironmentObjectLinkOverridesPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EnvironmentObjectLinkOverrides) *string {
 		if v == nil {
@@ -20156,7 +20175,9 @@ type GetEnvironmentObjectLinkOverrides struct {
 	DataDogApiKey string `pulumi:"dataDogApiKey"`
 	// Override Datadog site (only used when object*type=METRICS*EXPORT and exporter_type=DATADOG)
 	DataDogSite string `pulumi:"dataDogSite"`
-	// Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+	// Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+	DynatraceApiToken string `pulumi:"dynatraceApiToken"`
+	// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
 	Endpoint string `pulumi:"endpoint"`
 	// Override exporter type (only used when object*type=METRICS*EXPORT)
 	ExporterType string `pulumi:"exporterType"`
@@ -20204,7 +20225,9 @@ type GetEnvironmentObjectLinkOverridesArgs struct {
 	DataDogApiKey pulumi.StringInput `pulumi:"dataDogApiKey"`
 	// Override Datadog site (only used when object*type=METRICS*EXPORT and exporter_type=DATADOG)
 	DataDogSite pulumi.StringInput `pulumi:"dataDogSite"`
-	// Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+	// Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+	DynatraceApiToken pulumi.StringInput `pulumi:"dynatraceApiToken"`
+	// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
 	// Override exporter type (only used when object*type=METRICS*EXPORT)
 	ExporterType pulumi.StringInput `pulumi:"exporterType"`
@@ -20278,7 +20301,12 @@ func (o GetEnvironmentObjectLinkOverridesOutput) DataDogSite() pulumi.StringOutp
 	return o.ApplyT(func(v GetEnvironmentObjectLinkOverrides) string { return v.DataDogSite }).(pulumi.StringOutput)
 }
 
-// Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+// Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+func (o GetEnvironmentObjectLinkOverridesOutput) DynatraceApiToken() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEnvironmentObjectLinkOverrides) string { return v.DynatraceApiToken }).(pulumi.StringOutput)
+}
+
+// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
 func (o GetEnvironmentObjectLinkOverridesOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentObjectLinkOverrides) string { return v.Endpoint }).(pulumi.StringOutput)
 }
@@ -20443,7 +20471,9 @@ type GetEnvironmentObjectsEnvironmentObject struct {
 	DataDogSite string `pulumi:"dataDogSite"`
 	// The description of the environment object
 	Description string `pulumi:"description"`
-	// The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)
+	// The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+	DynatraceApiToken string `pulumi:"dynatraceApiToken"`
+	// The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)
 	Endpoint string `pulumi:"endpoint"`
 	// The excluded links for the environment object
 	ExcludeLinks []GetEnvironmentObjectsEnvironmentObjectExcludeLink `pulumi:"excludeLinks"`
@@ -20527,7 +20557,9 @@ type GetEnvironmentObjectsEnvironmentObjectArgs struct {
 	DataDogSite pulumi.StringInput `pulumi:"dataDogSite"`
 	// The description of the environment object
 	Description pulumi.StringInput `pulumi:"description"`
-	// The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)
+	// The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+	DynatraceApiToken pulumi.StringInput `pulumi:"dynatraceApiToken"`
+	// The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
 	// The excluded links for the environment object
 	ExcludeLinks GetEnvironmentObjectsEnvironmentObjectExcludeLinkArrayInput `pulumi:"excludeLinks"`
@@ -20684,7 +20716,12 @@ func (o GetEnvironmentObjectsEnvironmentObjectOutput) Description() pulumi.Strin
 	return o.ApplyT(func(v GetEnvironmentObjectsEnvironmentObject) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)
+// The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+func (o GetEnvironmentObjectsEnvironmentObjectOutput) DynatraceApiToken() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEnvironmentObjectsEnvironmentObject) string { return v.DynatraceApiToken }).(pulumi.StringOutput)
+}
+
+// The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)
 func (o GetEnvironmentObjectsEnvironmentObjectOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentObjectsEnvironmentObject) string { return v.Endpoint }).(pulumi.StringOutput)
 }
@@ -21445,7 +21482,9 @@ type GetEnvironmentObjectsEnvironmentObjectLinkOverrides struct {
 	DataDogApiKey string `pulumi:"dataDogApiKey"`
 	// Override Datadog site (only used when object*type=METRICS*EXPORT and exporter_type=DATADOG)
 	DataDogSite string `pulumi:"dataDogSite"`
-	// Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+	// Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+	DynatraceApiToken string `pulumi:"dynatraceApiToken"`
+	// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
 	Endpoint string `pulumi:"endpoint"`
 	// Override exporter type (only used when object*type=METRICS*EXPORT)
 	ExporterType string `pulumi:"exporterType"`
@@ -21493,7 +21532,9 @@ type GetEnvironmentObjectsEnvironmentObjectLinkOverridesArgs struct {
 	DataDogApiKey pulumi.StringInput `pulumi:"dataDogApiKey"`
 	// Override Datadog site (only used when object*type=METRICS*EXPORT and exporter_type=DATADOG)
 	DataDogSite pulumi.StringInput `pulumi:"dataDogSite"`
-	// Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+	// Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+	DynatraceApiToken pulumi.StringInput `pulumi:"dynatraceApiToken"`
+	// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
 	// Override exporter type (only used when object*type=METRICS*EXPORT)
 	ExporterType pulumi.StringInput `pulumi:"exporterType"`
@@ -21567,7 +21608,12 @@ func (o GetEnvironmentObjectsEnvironmentObjectLinkOverridesOutput) DataDogSite()
 	return o.ApplyT(func(v GetEnvironmentObjectsEnvironmentObjectLinkOverrides) string { return v.DataDogSite }).(pulumi.StringOutput)
 }
 
-// Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)
+// Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+func (o GetEnvironmentObjectsEnvironmentObjectLinkOverridesOutput) DynatraceApiToken() pulumi.StringOutput {
+	return o.ApplyT(func(v GetEnvironmentObjectsEnvironmentObjectLinkOverrides) string { return v.DynatraceApiToken }).(pulumi.StringOutput)
+}
+
+// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)
 func (o GetEnvironmentObjectsEnvironmentObjectLinkOverridesOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvironmentObjectsEnvironmentObjectLinkOverrides) string { return v.Endpoint }).(pulumi.StringOutput)
 }

@@ -77,7 +77,13 @@ namespace RyanPip.Astronomer
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The Prometheus endpoint where the metrics are exported (required when exporter*type=PROMETHEUS, not allowed when exporter*type=DATADOG)
+        /// The Dynatrace API token used to authenticate the export (required when exporter_type=DYNATRACE). It needs the `metrics.ingest` scope. The API never returns it, so the value is kept from configuration
+        /// </summary>
+        [Output("dynatraceApiToken")]
+        public Output<string?> DynatraceApiToken { get; private set; } = null!;
+
+        /// <summary>
+        /// The endpoint where the metrics are exported (required when exporter*type=PROMETHEUS or DYNATRACE, not allowed when exporter*type=DATADOG). For PROMETHEUS it is the remote write URL; for DYNATRACE it is the https OTLP metrics URL, `https://&lt;environment-id&gt;.live.dynatrace.com/api/v2/otlp/v1/metrics`
         /// </summary>
         [Output("endpoint")]
         public Output<string> Endpoint { get; private set; } = null!;
@@ -89,7 +95,7 @@ namespace RyanPip.Astronomer
         public Output<ImmutableArray<Outputs.EnvironmentObjectExcludeLink>> ExcludeLinks { get; private set; } = null!;
 
         /// <summary>
-        /// The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG
+        /// The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG, DYNATRACE
         /// </summary>
         [Output("exporterType")]
         public Output<string> ExporterType { get; private set; } = null!;
@@ -248,6 +254,7 @@ namespace RyanPip.Astronomer
                 {
                     "basicToken",
                     "dataDogApiKey",
+                    "dynatraceApiToken",
                     "password",
                     "value",
                 },
@@ -336,8 +343,24 @@ namespace RyanPip.Astronomer
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        [Input("dynatraceApiToken")]
+        private Input<string>? _dynatraceApiToken;
+
         /// <summary>
-        /// The Prometheus endpoint where the metrics are exported (required when exporter*type=PROMETHEUS, not allowed when exporter*type=DATADOG)
+        /// The Dynatrace API token used to authenticate the export (required when exporter_type=DYNATRACE). It needs the `metrics.ingest` scope. The API never returns it, so the value is kept from configuration
+        /// </summary>
+        public Input<string>? DynatraceApiToken
+        {
+            get => _dynatraceApiToken;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _dynatraceApiToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The endpoint where the metrics are exported (required when exporter*type=PROMETHEUS or DYNATRACE, not allowed when exporter*type=DATADOG). For PROMETHEUS it is the remote write URL; for DYNATRACE it is the https OTLP metrics URL, `https://&lt;environment-id&gt;.live.dynatrace.com/api/v2/otlp/v1/metrics`
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }
@@ -355,7 +378,7 @@ namespace RyanPip.Astronomer
         }
 
         /// <summary>
-        /// The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG
+        /// The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG, DYNATRACE
         /// </summary>
         [Input("exporterType")]
         public Input<string>? ExporterType { get; set; }
@@ -588,8 +611,24 @@ namespace RyanPip.Astronomer
         [Input("description")]
         public Input<string>? Description { get; set; }
 
+        [Input("dynatraceApiToken")]
+        private Input<string>? _dynatraceApiToken;
+
         /// <summary>
-        /// The Prometheus endpoint where the metrics are exported (required when exporter*type=PROMETHEUS, not allowed when exporter*type=DATADOG)
+        /// The Dynatrace API token used to authenticate the export (required when exporter_type=DYNATRACE). It needs the `metrics.ingest` scope. The API never returns it, so the value is kept from configuration
+        /// </summary>
+        public Input<string>? DynatraceApiToken
+        {
+            get => _dynatraceApiToken;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _dynatraceApiToken = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
+
+        /// <summary>
+        /// The endpoint where the metrics are exported (required when exporter*type=PROMETHEUS or DYNATRACE, not allowed when exporter*type=DATADOG). For PROMETHEUS it is the remote write URL; for DYNATRACE it is the https OTLP metrics URL, `https://&lt;environment-id&gt;.live.dynatrace.com/api/v2/otlp/v1/metrics`
         /// </summary>
         [Input("endpoint")]
         public Input<string>? Endpoint { get; set; }
@@ -607,7 +646,7 @@ namespace RyanPip.Astronomer
         }
 
         /// <summary>
-        /// The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG
+        /// The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG, DYNATRACE
         /// </summary>
         [Input("exporterType")]
         public Input<string>? ExporterType { get; set; }

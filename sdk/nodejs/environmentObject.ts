@@ -78,7 +78,11 @@ export class EnvironmentObject extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The Prometheus endpoint where the metrics are exported (required when exporter*type=PROMETHEUS, not allowed when exporter*type=DATADOG)
+     * The Dynatrace API token used to authenticate the export (required when exporter_type=DYNATRACE). It needs the `metrics.ingest` scope. The API never returns it, so the value is kept from configuration
+     */
+    declare public readonly dynatraceApiToken: pulumi.Output<string | undefined>;
+    /**
+     * The endpoint where the metrics are exported (required when exporter*type=PROMETHEUS or DYNATRACE, not allowed when exporter*type=DATADOG). For PROMETHEUS it is the remote write URL; for DYNATRACE it is the https OTLP metrics URL, `https://<environment-id>.live.dynatrace.com/api/v2/otlp/v1/metrics`
      */
     declare public readonly endpoint: pulumi.Output<string>;
     /**
@@ -86,7 +90,7 @@ export class EnvironmentObject extends pulumi.CustomResource {
      */
     declare public readonly excludeLinks: pulumi.Output<outputs.EnvironmentObjectExcludeLink[]>;
     /**
-     * The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG
+     * The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG, DYNATRACE
      */
     declare public readonly exporterType: pulumi.Output<string>;
     /**
@@ -197,6 +201,7 @@ export class EnvironmentObject extends pulumi.CustomResource {
             resourceInputs["dataDogApiKey"] = state?.dataDogApiKey;
             resourceInputs["dataDogSite"] = state?.dataDogSite;
             resourceInputs["description"] = state?.description;
+            resourceInputs["dynatraceApiToken"] = state?.dynatraceApiToken;
             resourceInputs["endpoint"] = state?.endpoint;
             resourceInputs["excludeLinks"] = state?.excludeLinks;
             resourceInputs["exporterType"] = state?.exporterType;
@@ -242,6 +247,7 @@ export class EnvironmentObject extends pulumi.CustomResource {
             resourceInputs["dataDogApiKey"] = args?.dataDogApiKey ? pulumi.secret(args.dataDogApiKey) : undefined;
             resourceInputs["dataDogSite"] = args?.dataDogSite;
             resourceInputs["description"] = args?.description;
+            resourceInputs["dynatraceApiToken"] = args?.dynatraceApiToken ? pulumi.secret(args.dynatraceApiToken) : undefined;
             resourceInputs["endpoint"] = args?.endpoint;
             resourceInputs["excludeLinks"] = args?.excludeLinks;
             resourceInputs["exporterType"] = args?.exporterType;
@@ -271,7 +277,7 @@ export class EnvironmentObject extends pulumi.CustomResource {
             resourceInputs["updatedBy"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["basicToken", "dataDogApiKey", "password", "value"] };
+        const secretOpts = { additionalSecretOutputs: ["basicToken", "dataDogApiKey", "dynatraceApiToken", "password", "value"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(EnvironmentObject.__pulumiType, name, resourceInputs, opts);
     }
@@ -322,7 +328,11 @@ export interface EnvironmentObjectState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The Prometheus endpoint where the metrics are exported (required when exporter*type=PROMETHEUS, not allowed when exporter*type=DATADOG)
+     * The Dynatrace API token used to authenticate the export (required when exporter_type=DYNATRACE). It needs the `metrics.ingest` scope. The API never returns it, so the value is kept from configuration
+     */
+    dynatraceApiToken?: pulumi.Input<string | undefined>;
+    /**
+     * The endpoint where the metrics are exported (required when exporter*type=PROMETHEUS or DYNATRACE, not allowed when exporter*type=DATADOG). For PROMETHEUS it is the remote write URL; for DYNATRACE it is the https OTLP metrics URL, `https://<environment-id>.live.dynatrace.com/api/v2/otlp/v1/metrics`
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
@@ -330,7 +340,7 @@ export interface EnvironmentObjectState {
      */
     excludeLinks?: pulumi.Input<pulumi.Input<inputs.EnvironmentObjectExcludeLink>[] | undefined>;
     /**
-     * The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG
+     * The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG, DYNATRACE
      */
     exporterType?: pulumi.Input<string | undefined>;
     /**
@@ -452,7 +462,11 @@ export interface EnvironmentObjectArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The Prometheus endpoint where the metrics are exported (required when exporter*type=PROMETHEUS, not allowed when exporter*type=DATADOG)
+     * The Dynatrace API token used to authenticate the export (required when exporter_type=DYNATRACE). It needs the `metrics.ingest` scope. The API never returns it, so the value is kept from configuration
+     */
+    dynatraceApiToken?: pulumi.Input<string | undefined>;
+    /**
+     * The endpoint where the metrics are exported (required when exporter*type=PROMETHEUS or DYNATRACE, not allowed when exporter*type=DATADOG). For PROMETHEUS it is the remote write URL; for DYNATRACE it is the https OTLP metrics URL, `https://<environment-id>.live.dynatrace.com/api/v2/otlp/v1/metrics`
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
@@ -460,7 +474,7 @@ export interface EnvironmentObjectArgs {
      */
     excludeLinks?: pulumi.Input<pulumi.Input<inputs.EnvironmentObjectExcludeLink>[] | undefined>;
     /**
-     * The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG
+     * The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG, DYNATRACE
      */
     exporterType?: pulumi.Input<string | undefined>;
     /**

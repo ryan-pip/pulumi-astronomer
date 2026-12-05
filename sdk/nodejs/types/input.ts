@@ -739,7 +739,11 @@ export interface EnvironmentObjectLinkOverrides {
      */
     dataDogSite?: pulumi.Input<string | undefined>;
     /**
-     * Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+     * Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+     */
+    dynatraceApiToken?: pulumi.Input<string | undefined>;
+    /**
+     * Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**

@@ -83,7 +83,11 @@ export interface GetEnvironmentObjectResult {
      */
     readonly description: string;
     /**
-     * The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)
+     * The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+     */
+    readonly dynatraceApiToken: string;
+    /**
+     * The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)
      */
     readonly endpoint: string;
     /**

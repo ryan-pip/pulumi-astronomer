@@ -31,7 +31,11 @@ namespace RyanPip.Astronomer.Outputs
         /// </summary>
         public readonly string? DataDogSite;
         /// <summary>
-        /// Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)
+        /// Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)
+        /// </summary>
+        public readonly string? DynatraceApiToken;
+        /// <summary>
+        /// Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)
         /// </summary>
         public readonly string? Endpoint;
         /// <summary>
@@ -93,6 +97,8 @@ namespace RyanPip.Astronomer.Outputs
 
             string? dataDogSite,
 
+            string? dynatraceApiToken,
+
             string? endpoint,
 
             string? exporterType,
@@ -123,6 +129,7 @@ namespace RyanPip.Astronomer.Outputs
             BasicToken = basicToken;
             DataDogApiKey = dataDogApiKey;
             DataDogSite = dataDogSite;
+            DynatraceApiToken = dynatraceApiToken;
             Endpoint = endpoint;
             ExporterType = exporterType;
             Extra = extra;

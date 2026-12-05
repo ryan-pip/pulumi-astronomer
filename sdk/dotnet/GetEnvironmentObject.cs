@@ -171,7 +171,11 @@ namespace RyanPip.Astronomer
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)
+        /// The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise
+        /// </summary>
+        public readonly string DynatraceApiToken;
+        /// <summary>
+        /// The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
@@ -293,6 +297,8 @@ namespace RyanPip.Astronomer
 
             string description,
 
+            string dynatraceApiToken,
+
             string endpoint,
 
             ImmutableArray<Outputs.GetEnvironmentObjectExcludeLinkResult> excludeLinks,
@@ -353,6 +359,7 @@ namespace RyanPip.Astronomer
             DataDogApiKey = dataDogApiKey;
             DataDogSite = dataDogSite;
             Description = description;
+            DynatraceApiToken = dynatraceApiToken;
             Endpoint = endpoint;
             ExcludeLinks = excludeLinks;
             ExporterType = exporterType;

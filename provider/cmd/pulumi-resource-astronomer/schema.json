@@ -1497,9 +1497,14 @@
                     "type": "string",
                     "description": "Override Datadog site (only valid when object*type=METRICS*EXPORT and exporter_type=DATADOG)\n"
                 },
+                "dynatraceApiToken": {
+                    "type": "string",
+                    "description": "Override Dynatrace API token (only valid when object*type=METRICS*EXPORT and exporter_type=DYNATRACE)\n",
+                    "secret": true
+                },
                 "endpoint": {
                     "type": "string",
-                    "description": "Override Prometheus endpoint (only valid when object*type=METRICS*EXPORT)\n"
+                    "description": "Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only valid when object*type=METRICS*EXPORT)\n"
                 },
                 "exporterType": {
                     "type": "string",
@@ -5640,9 +5645,14 @@
                     "type": "string",
                     "description": "Override Datadog site (only used when object*type=METRICS*EXPORT and exporter_type=DATADOG)\n"
                 },
+                "dynatraceApiToken": {
+                    "type": "string",
+                    "description": "Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise\n",
+                    "secret": true
+                },
                 "endpoint": {
                     "type": "string",
-                    "description": "Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)\n"
+                    "description": "Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)\n"
                 },
                 "exporterType": {
                     "type": "string",
@@ -5707,6 +5717,7 @@
                 "basicToken",
                 "dataDogApiKey",
                 "dataDogSite",
+                "dynatraceApiToken",
                 "endpoint",
                 "exporterType",
                 "extra",
@@ -5807,9 +5818,14 @@
                     "type": "string",
                     "description": "The description of the environment object\n"
                 },
+                "dynatraceApiToken": {
+                    "type": "string",
+                    "description": "The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise\n",
+                    "secret": true
+                },
                 "endpoint": {
                     "type": "string",
-                    "description": "The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)\n"
+                    "description": "The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)\n"
                 },
                 "excludeLinks": {
                     "type": "array",
@@ -5934,6 +5950,7 @@
                 "dataDogApiKey",
                 "dataDogSite",
                 "description",
+                "dynatraceApiToken",
                 "endpoint",
                 "excludeLinks",
                 "exporterType",
@@ -6188,9 +6205,14 @@
                     "type": "string",
                     "description": "Override Datadog site (only used when object*type=METRICS*EXPORT and exporter_type=DATADOG)\n"
                 },
+                "dynatraceApiToken": {
+                    "type": "string",
+                    "description": "Override Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise\n",
+                    "secret": true
+                },
                 "endpoint": {
                     "type": "string",
-                    "description": "Override Prometheus endpoint (only used when object*type=METRICS*EXPORT)\n"
+                    "description": "Override endpoint: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT)\n"
                 },
                 "exporterType": {
                     "type": "string",
@@ -6255,6 +6277,7 @@
                 "basicToken",
                 "dataDogApiKey",
                 "dataDogSite",
+                "dynatraceApiToken",
                 "endpoint",
                 "exporterType",
                 "extra",
@@ -9609,9 +9632,14 @@
                     "type": "string",
                     "description": "The description of the environment object\n"
                 },
+                "dynatraceApiToken": {
+                    "type": "string",
+                    "description": "The Dynatrace API token used to authenticate the export (required when exporter_type=DYNATRACE). It needs the `metrics.ingest` scope. The API never returns it, so the value is kept from configuration\n",
+                    "secret": true
+                },
                 "endpoint": {
                     "type": "string",
-                    "description": "The Prometheus endpoint where the metrics are exported (required when exporter*type=PROMETHEUS, not allowed when exporter*type=DATADOG)\n"
+                    "description": "The endpoint where the metrics are exported (required when exporter*type=PROMETHEUS or DYNATRACE, not allowed when exporter*type=DATADOG). For PROMETHEUS it is the remote write URL; for DYNATRACE it is the https OTLP metrics URL, `https://\u003cenvironment-id\u003e.live.dynatrace.com/api/v2/otlp/v1/metrics`\n"
                 },
                 "excludeLinks": {
                     "type": "array",
@@ -9622,7 +9650,7 @@
                 },
                 "exporterType": {
                     "type": "string",
-                    "description": "The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG\n"
+                    "description": "The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG, DYNATRACE\n"
                 },
                 "extra": {
                     "type": "string",
@@ -9781,9 +9809,14 @@
                     "type": "string",
                     "description": "The description of the environment object\n"
                 },
+                "dynatraceApiToken": {
+                    "type": "string",
+                    "description": "The Dynatrace API token used to authenticate the export (required when exporter_type=DYNATRACE). It needs the `metrics.ingest` scope. The API never returns it, so the value is kept from configuration\n",
+                    "secret": true
+                },
                 "endpoint": {
                     "type": "string",
-                    "description": "The Prometheus endpoint where the metrics are exported (required when exporter*type=PROMETHEUS, not allowed when exporter*type=DATADOG)\n"
+                    "description": "The endpoint where the metrics are exported (required when exporter*type=PROMETHEUS or DYNATRACE, not allowed when exporter*type=DATADOG). For PROMETHEUS it is the remote write URL; for DYNATRACE it is the https OTLP metrics URL, `https://\u003cenvironment-id\u003e.live.dynatrace.com/api/v2/otlp/v1/metrics`\n"
                 },
                 "excludeLinks": {
                     "type": "array",
@@ -9794,7 +9827,7 @@
                 },
                 "exporterType": {
                     "type": "string",
-                    "description": "The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG\n"
+                    "description": "The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG, DYNATRACE\n"
                 },
                 "extra": {
                     "type": "string",
@@ -9927,9 +9960,14 @@
                         "type": "string",
                         "description": "The description of the environment object\n"
                     },
+                    "dynatraceApiToken": {
+                        "type": "string",
+                        "description": "The Dynatrace API token used to authenticate the export (required when exporter_type=DYNATRACE). It needs the `metrics.ingest` scope. The API never returns it, so the value is kept from configuration\n",
+                        "secret": true
+                    },
                     "endpoint": {
                         "type": "string",
-                        "description": "The Prometheus endpoint where the metrics are exported (required when exporter*type=PROMETHEUS, not allowed when exporter*type=DATADOG)\n"
+                        "description": "The endpoint where the metrics are exported (required when exporter*type=PROMETHEUS or DYNATRACE, not allowed when exporter*type=DATADOG). For PROMETHEUS it is the remote write URL; for DYNATRACE it is the https OTLP metrics URL, `https://\u003cenvironment-id\u003e.live.dynatrace.com/api/v2/otlp/v1/metrics`\n"
                     },
                     "excludeLinks": {
                         "type": "array",
@@ -9940,7 +9978,7 @@
                     },
                     "exporterType": {
                         "type": "string",
-                        "description": "The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG\n"
+                        "description": "The type of exporter (required when object*type=METRICS*EXPORT). Values: PROMETHEUS, DATADOG, DYNATRACE\n"
                     },
                     "extra": {
                         "type": "string",
@@ -12142,8 +12180,13 @@
                         "description": "The description of the environment object\n",
                         "type": "string"
                     },
+                    "dynatraceApiToken": {
+                        "description": "The Dynatrace API token. Null unless show*secrets = true on astro*environment_objects; the API masks it otherwise\n",
+                        "secret": true,
+                        "type": "string"
+                    },
                     "endpoint": {
-                        "description": "The Prometheus endpoint where the metrics are exported (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS)\n",
+                        "description": "The endpoint where the metrics are exported: the Prometheus remote write URL, or the Dynatrace OTLP metrics URL (only used when object*type=METRICS*EXPORT and exporter_type=PROMETHEUS or DYNATRACE)\n",
                         "type": "string"
                     },
                     "excludeLinks": {
@@ -12268,6 +12311,7 @@
                     "dataDogApiKey",
                     "dataDogSite",
                     "description",
+                    "dynatraceApiToken",
                     "endpoint",
                     "excludeLinks",
                     "exporterType",

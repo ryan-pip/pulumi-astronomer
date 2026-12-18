@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AllowedIpAddressRanges{}
 	case "astronomer:index/apiToken:ApiToken":
 		r = &ApiToken{}
+	case "astronomer:index/bundle:Bundle":
+		r = &Bundle{}
 	case "astronomer:index/cluster:Cluster":
 		r = &Cluster{}
 	case "astronomer:index/customRole:CustomRole":
@@ -118,6 +120,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"astronomer",
 		"index/apiToken",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"astronomer",
+		"index/bundle",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

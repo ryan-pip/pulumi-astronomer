@@ -12,6 +12,7 @@ from .alert import *
 from .alerts import *
 from .allowed_ip_address_ranges import *
 from .api_token import *
+from .bundle import *
 from .cluster import *
 from .custom_role import *
 from .deployment import *
@@ -108,6 +109,14 @@ _utilities.register(
   "fqn": "pulumi_astronomer",
   "classes": {
    "astronomer:index/apiToken:ApiToken": "ApiToken"
+  }
+ },
+ {
+  "pkg": "astronomer",
+  "mod": "index/bundle",
+  "fqn": "pulumi_astronomer",
+  "classes": {
+   "astronomer:index/bundle:Bundle": "Bundle"
   }
  },
  {

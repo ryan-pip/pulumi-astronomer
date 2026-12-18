@@ -125,10 +125,10 @@ namespace RyanPip.Astronomer
         public Output<ImmutableArray<Outputs.ClusterNodePool>> NodePools { get; private set; } = null!;
 
         /// <summary>
-        /// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        /// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         /// </summary>
         [Output("podSubnetRange")]
-        public Output<string?> PodSubnetRange { get; private set; } = null!;
+        public Output<string> PodSubnetRange { get; private set; } = null!;
 
         /// <summary>
         /// Cluster provider account
@@ -155,10 +155,10 @@ namespace RyanPip.Astronomer
         public Output<string?> ServicePeeringRange { get; private set; } = null!;
 
         /// <summary>
-        /// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        /// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         /// </summary>
         [Output("serviceSubnetRange")]
-        public Output<string?> ServiceSubnetRange { get; private set; } = null!;
+        public Output<string> ServiceSubnetRange { get; private set; } = null!;
 
         /// <summary>
         /// Cluster status
@@ -319,7 +319,7 @@ namespace RyanPip.Astronomer
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        /// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         /// </summary>
         [Input("podSubnetRange")]
         public Input<string>? PodSubnetRange { get; set; }
@@ -343,7 +343,7 @@ namespace RyanPip.Astronomer
         public Input<string>? ServicePeeringRange { get; set; }
 
         /// <summary>
-        /// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        /// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         /// </summary>
         [Input("serviceSubnetRange")]
         public Input<string>? ServiceSubnetRange { get; set; }
@@ -498,7 +498,7 @@ namespace RyanPip.Astronomer
         }
 
         /// <summary>
-        /// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        /// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         /// </summary>
         [Input("podSubnetRange")]
         public Input<string>? PodSubnetRange { get; set; }
@@ -528,7 +528,7 @@ namespace RyanPip.Astronomer
         public Input<string>? ServicePeeringRange { get; set; }
 
         /// <summary>
-        /// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        /// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         /// </summary>
         [Input("serviceSubnetRange")]
         public Input<string>? ServiceSubnetRange { get; set; }

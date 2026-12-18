@@ -35,6 +35,11 @@ export type ApiToken = import("./apiToken").ApiToken;
 export const ApiToken: typeof import("./apiToken").ApiToken = null as any;
 utilities.lazyLoad(exports, ["ApiToken"], () => require("./apiToken"));
 
+export { BundleArgs, BundleState } from "./bundle";
+export type Bundle = import("./bundle").Bundle;
+export const Bundle: typeof import("./bundle").Bundle = null as any;
+utilities.lazyLoad(exports, ["Bundle"], () => require("./bundle"));
+
 export { ClusterArgs, ClusterState } from "./cluster";
 export type Cluster = import("./cluster").Cluster;
 export const Cluster: typeof import("./cluster").Cluster = null as any;
@@ -244,6 +249,8 @@ const _module = {
                 return new AllowedIpAddressRanges(name, <any>undefined, { urn })
             case "astronomer:index/apiToken:ApiToken":
                 return new ApiToken(name, <any>undefined, { urn })
+            case "astronomer:index/bundle:Bundle":
+                return new Bundle(name, <any>undefined, { urn })
             case "astronomer:index/cluster:Cluster":
                 return new Cluster(name, <any>undefined, { urn })
             case "astronomer:index/customRole:CustomRole":
@@ -281,6 +288,7 @@ pulumi.runtime.registerResourceModule("astronomer", "index/alert", _module)
 pulumi.runtime.registerResourceModule("astronomer", "index/alerts", _module)
 pulumi.runtime.registerResourceModule("astronomer", "index/allowedIpAddressRanges", _module)
 pulumi.runtime.registerResourceModule("astronomer", "index/apiToken", _module)
+pulumi.runtime.registerResourceModule("astronomer", "index/bundle", _module)
 pulumi.runtime.registerResourceModule("astronomer", "index/cluster", _module)
 pulumi.runtime.registerResourceModule("astronomer", "index/customRole", _module)
 pulumi.runtime.registerResourceModule("astronomer", "index/deployment", _module)

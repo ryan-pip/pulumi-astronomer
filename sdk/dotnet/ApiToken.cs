@@ -47,7 +47,7 @@ namespace RyanPip.Astronomer
         public Output<int?> ExpiryPeriodInDays { get; private set; } = null!;
 
         /// <summary>
-        /// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
+        /// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
         /// </summary>
         [Output("kind")]
         public Output<string> Kind { get; private set; } = null!;
@@ -170,7 +170,7 @@ namespace RyanPip.Astronomer
         public Input<int>? ExpiryPeriodInDays { get; set; }
 
         /// <summary>
-        /// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
+        /// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
         /// </summary>
         [Input("kind")]
         public Input<string>? Kind { get; set; }
@@ -238,7 +238,7 @@ namespace RyanPip.Astronomer
         public Input<int>? ExpiryPeriodInDays { get; set; }
 
         /// <summary>
-        /// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
+        /// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
         /// </summary>
         [Input("kind")]
         public Input<string>? Kind { get; set; }

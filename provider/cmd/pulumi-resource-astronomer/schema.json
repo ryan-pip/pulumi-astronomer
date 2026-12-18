@@ -8292,7 +8292,7 @@
                 },
                 "kind": {
                     "type": "string",
-                    "description": "API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind\n"
+                    "description": "API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind\n"
                 },
                 "lastUsedAt": {
                     "type": "string",
@@ -8361,7 +8361,7 @@
                 },
                 "kind": {
                     "type": "string",
-                    "description": "API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind\n"
+                    "description": "API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind\n"
                 },
                 "name": {
                     "type": "string",
@@ -8408,7 +8408,7 @@
                     },
                     "kind": {
                         "type": "string",
-                        "description": "API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind\n"
+                        "description": "API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind\n"
                     },
                     "lastUsedAt": {
                         "type": "string",
@@ -8449,6 +8449,194 @@
                     "updatedBy": {
                         "$ref": "#/types/astronomer:index/ApiTokenUpdatedBy:ApiTokenUpdatedBy",
                         "description": "API Token updater\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "astronomer:index/bundle:Bundle": {
+            "description": "Bundle resource. Manages a Dag bundle (requires Airflow 3) or a non-Dag bundle, such as a dbt project, on a Deployment with Dag deploys enabled. A bundle has no version until its first deploy.\n\n",
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "Bundle creation timestamp\n"
+                },
+                "currentVersion": {
+                    "type": "string",
+                    "description": "The bundle version most recently reported as running on the Deployment.\n"
+                },
+                "dagBundleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of the Dag bundles that Astro serves this bundle alongside. Only valid for non-Dag bundles; defaults to the Deployment's default Dag bundle.\n"
+                },
+                "deletionIsPending": {
+                    "type": "boolean",
+                    "description": "Whether the bundle has been deleted but is still on the Deployment.\n"
+                },
+                "deploymentId": {
+                    "type": "string",
+                    "description": "The ID of the Deployment the bundle belongs to. The Deployment must have Dag deploys enabled.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "The bundle's description. Up to 500 characters.\n"
+                },
+                "desiredVersion": {
+                    "type": "string",
+                    "description": "The bundle version the Deployment is configured to run.\n"
+                },
+                "isDagBundle": {
+                    "type": "boolean",
+                    "description": "Whether to create a Dag bundle (requires \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e; requires Airflow 3) or a non-Dag bundle, such as a dbt project (requires \u003cspan pulumi-lang-nodejs=\"`nonDagMountPath`\" pulumi-lang-dotnet=\"`NonDagMountPath`\" pulumi-lang-go=\"`nonDagMountPath`\" pulumi-lang-python=\"`non_dag_mount_path`\" pulumi-lang-yaml=\"`nonDagMountPath`\" pulumi-lang-java=\"`nonDagMountPath`\" pulumi-lang-hcl=\"`non_dag_mount_path`\"\u003e`nonDagMountPath`\u003c/span\u003e).\n"
+                },
+                "isDefault": {
+                    "type": "boolean",
+                    "description": "Whether the bundle is the Deployment's default Dag bundle.\n"
+                },
+                "lastDeployId": {
+                    "type": "string",
+                    "description": "The ID of the deploy that last changed the bundle. Set only after the bundle's first deploy.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The bundle's name. Required for, and only valid for, Dag bundles. Lowercase letters, numbers, dashes, and underscores, up to 32 characters; may not be \u003cspan pulumi-lang-nodejs=\"`main`\" pulumi-lang-dotnet=\"`Main`\" pulumi-lang-go=\"`main`\" pulumi-lang-python=\"`main`\" pulumi-lang-yaml=\"`main`\" pulumi-lang-java=\"`main`\" pulumi-lang-hcl=\"`main`\"\u003e`main`\u003c/span\u003e.\n"
+                },
+                "nonDagBundleType": {
+                    "type": "string",
+                    "description": "The kind of files the bundle contains, such as \u003cspan pulumi-lang-nodejs=\"`dbt`\" pulumi-lang-dotnet=\"`Dbt`\" pulumi-lang-go=\"`dbt`\" pulumi-lang-python=\"`dbt`\" pulumi-lang-yaml=\"`dbt`\" pulumi-lang-java=\"`dbt`\" pulumi-lang-hcl=\"`dbt`\"\u003e`dbt`\u003c/span\u003e. Only valid for non-Dag bundles.\n"
+                },
+                "nonDagMountPath": {
+                    "type": "string",
+                    "description": "The absolute path where Astro mounts the bundle on the Airflow component pods, such as `/usr/local/airflow/dbt`. Required for, and only valid for, non-Dag bundles.\n"
+                },
+                "type": {
+                    "type": "string",
+                    "description": "The bundle's type. Always `DEPLOY`.\n"
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "Bundle last updated timestamp\n"
+                }
+            },
+            "required": [
+                "createdAt",
+                "currentVersion",
+                "dagBundleIds",
+                "deletionIsPending",
+                "deploymentId",
+                "desiredVersion",
+                "isDagBundle",
+                "isDefault",
+                "lastDeployId",
+                "name",
+                "type",
+                "updatedAt"
+            ],
+            "inputProperties": {
+                "dagBundleIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of the Dag bundles that Astro serves this bundle alongside. Only valid for non-Dag bundles; defaults to the Deployment's default Dag bundle.\n"
+                },
+                "deploymentId": {
+                    "type": "string",
+                    "description": "The ID of the Deployment the bundle belongs to. The Deployment must have Dag deploys enabled.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "The bundle's description. Up to 500 characters.\n"
+                },
+                "isDagBundle": {
+                    "type": "boolean",
+                    "description": "Whether to create a Dag bundle (requires \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e; requires Airflow 3) or a non-Dag bundle, such as a dbt project (requires \u003cspan pulumi-lang-nodejs=\"`nonDagMountPath`\" pulumi-lang-dotnet=\"`NonDagMountPath`\" pulumi-lang-go=\"`nonDagMountPath`\" pulumi-lang-python=\"`non_dag_mount_path`\" pulumi-lang-yaml=\"`nonDagMountPath`\" pulumi-lang-java=\"`nonDagMountPath`\" pulumi-lang-hcl=\"`non_dag_mount_path`\"\u003e`nonDagMountPath`\u003c/span\u003e).\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The bundle's name. Required for, and only valid for, Dag bundles. Lowercase letters, numbers, dashes, and underscores, up to 32 characters; may not be \u003cspan pulumi-lang-nodejs=\"`main`\" pulumi-lang-dotnet=\"`Main`\" pulumi-lang-go=\"`main`\" pulumi-lang-python=\"`main`\" pulumi-lang-yaml=\"`main`\" pulumi-lang-java=\"`main`\" pulumi-lang-hcl=\"`main`\"\u003e`main`\u003c/span\u003e.\n"
+                },
+                "nonDagBundleType": {
+                    "type": "string",
+                    "description": "The kind of files the bundle contains, such as \u003cspan pulumi-lang-nodejs=\"`dbt`\" pulumi-lang-dotnet=\"`Dbt`\" pulumi-lang-go=\"`dbt`\" pulumi-lang-python=\"`dbt`\" pulumi-lang-yaml=\"`dbt`\" pulumi-lang-java=\"`dbt`\" pulumi-lang-hcl=\"`dbt`\"\u003e`dbt`\u003c/span\u003e. Only valid for non-Dag bundles.\n"
+                },
+                "nonDagMountPath": {
+                    "type": "string",
+                    "description": "The absolute path where Astro mounts the bundle on the Airflow component pods, such as `/usr/local/airflow/dbt`. Required for, and only valid for, non-Dag bundles.\n"
+                }
+            },
+            "requiredInputs": [
+                "deploymentId",
+                "isDagBundle"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Bundle resources.\n",
+                "properties": {
+                    "createdAt": {
+                        "type": "string",
+                        "description": "Bundle creation timestamp\n"
+                    },
+                    "currentVersion": {
+                        "type": "string",
+                        "description": "The bundle version most recently reported as running on the Deployment.\n"
+                    },
+                    "dagBundleIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The IDs of the Dag bundles that Astro serves this bundle alongside. Only valid for non-Dag bundles; defaults to the Deployment's default Dag bundle.\n"
+                    },
+                    "deletionIsPending": {
+                        "type": "boolean",
+                        "description": "Whether the bundle has been deleted but is still on the Deployment.\n"
+                    },
+                    "deploymentId": {
+                        "type": "string",
+                        "description": "The ID of the Deployment the bundle belongs to. The Deployment must have Dag deploys enabled.\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "The bundle's description. Up to 500 characters.\n"
+                    },
+                    "desiredVersion": {
+                        "type": "string",
+                        "description": "The bundle version the Deployment is configured to run.\n"
+                    },
+                    "isDagBundle": {
+                        "type": "boolean",
+                        "description": "Whether to create a Dag bundle (requires \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e; requires Airflow 3) or a non-Dag bundle, such as a dbt project (requires \u003cspan pulumi-lang-nodejs=\"`nonDagMountPath`\" pulumi-lang-dotnet=\"`NonDagMountPath`\" pulumi-lang-go=\"`nonDagMountPath`\" pulumi-lang-python=\"`non_dag_mount_path`\" pulumi-lang-yaml=\"`nonDagMountPath`\" pulumi-lang-java=\"`nonDagMountPath`\" pulumi-lang-hcl=\"`non_dag_mount_path`\"\u003e`nonDagMountPath`\u003c/span\u003e).\n"
+                    },
+                    "isDefault": {
+                        "type": "boolean",
+                        "description": "Whether the bundle is the Deployment's default Dag bundle.\n"
+                    },
+                    "lastDeployId": {
+                        "type": "string",
+                        "description": "The ID of the deploy that last changed the bundle. Set only after the bundle's first deploy.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The bundle's name. Required for, and only valid for, Dag bundles. Lowercase letters, numbers, dashes, and underscores, up to 32 characters; may not be \u003cspan pulumi-lang-nodejs=\"`main`\" pulumi-lang-dotnet=\"`Main`\" pulumi-lang-go=\"`main`\" pulumi-lang-python=\"`main`\" pulumi-lang-yaml=\"`main`\" pulumi-lang-java=\"`main`\" pulumi-lang-hcl=\"`main`\"\u003e`main`\u003c/span\u003e.\n"
+                    },
+                    "nonDagBundleType": {
+                        "type": "string",
+                        "description": "The kind of files the bundle contains, such as \u003cspan pulumi-lang-nodejs=\"`dbt`\" pulumi-lang-dotnet=\"`Dbt`\" pulumi-lang-go=\"`dbt`\" pulumi-lang-python=\"`dbt`\" pulumi-lang-yaml=\"`dbt`\" pulumi-lang-java=\"`dbt`\" pulumi-lang-hcl=\"`dbt`\"\u003e`dbt`\u003c/span\u003e. Only valid for non-Dag bundles.\n"
+                    },
+                    "nonDagMountPath": {
+                        "type": "string",
+                        "description": "The absolute path where Astro mounts the bundle on the Airflow component pods, such as `/usr/local/airflow/dbt`. Required for, and only valid for, non-Dag bundles.\n"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "The bundle's type. Always `DEPLOY`.\n"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "description": "Bundle last updated timestamp\n"
                     }
                 },
                 "type": "object"
@@ -8534,7 +8722,7 @@
                 },
                 "podSubnetRange": {
                     "type": "string",
-                    "description": "Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.\n"
+                    "description": "Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.\n"
                 },
                 "providerAccount": {
                     "type": "string",
@@ -8554,7 +8742,7 @@
                 },
                 "serviceSubnetRange": {
                     "type": "string",
-                    "description": "Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.\n"
+                    "description": "Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.\n"
                 },
                 "status": {
                     "type": "string",
@@ -8606,9 +8794,11 @@
                 "metadata",
                 "name",
                 "nodePools",
+                "podSubnetRange",
                 "providerAccount",
                 "region",
                 "secondaryVpcCidr",
+                "serviceSubnetRange",
                 "status",
                 "tenantId",
                 "type",
@@ -8667,7 +8857,7 @@
                 },
                 "podSubnetRange": {
                     "type": "string",
-                    "description": "Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.\n"
+                    "description": "Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.\n"
                 },
                 "region": {
                     "type": "string",
@@ -8683,7 +8873,7 @@
                 },
                 "serviceSubnetRange": {
                     "type": "string",
-                    "description": "Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.\n"
+                    "description": "Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.\n"
                 },
                 "timeouts": {
                     "$ref": "#/types/astronomer:index/ClusterTimeouts:ClusterTimeouts"
@@ -8791,7 +8981,7 @@
                     },
                     "podSubnetRange": {
                         "type": "string",
-                        "description": "Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.\n"
+                        "description": "Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.\n"
                     },
                     "providerAccount": {
                         "type": "string",
@@ -8811,7 +9001,7 @@
                     },
                     "serviceSubnetRange": {
                         "type": "string",
-                        "description": "Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.\n"
+                        "description": "Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.\n"
                     },
                     "status": {
                         "type": "string",

@@ -26,7 +26,7 @@ type ApiToken struct {
 	EndAt pulumi.StringOutput `pulumi:"endAt"`
 	// API Token expiry period in days
 	ExpiryPeriodInDays pulumi.IntPtrOutput `pulumi:"expiryPeriodInDays"`
-	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
+	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
 	Kind pulumi.StringOutput `pulumi:"kind"`
 	// API Token last used timestamp
 	LastUsedAt pulumi.StringOutput `pulumi:"lastUsedAt"`
@@ -98,7 +98,7 @@ type apiTokenState struct {
 	EndAt *string `pulumi:"endAt"`
 	// API Token expiry period in days
 	ExpiryPeriodInDays *int `pulumi:"expiryPeriodInDays"`
-	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
+	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
 	Kind *string `pulumi:"kind"`
 	// API Token last used timestamp
 	LastUsedAt *string `pulumi:"lastUsedAt"`
@@ -131,7 +131,7 @@ type ApiTokenState struct {
 	EndAt pulumi.StringPtrInput
 	// API Token expiry period in days
 	ExpiryPeriodInDays pulumi.IntPtrInput
-	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
+	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
 	Kind pulumi.StringPtrInput
 	// API Token last used timestamp
 	LastUsedAt pulumi.StringPtrInput
@@ -162,7 +162,7 @@ type apiTokenArgs struct {
 	Description *string `pulumi:"description"`
 	// API Token expiry period in days
 	ExpiryPeriodInDays *int `pulumi:"expiryPeriodInDays"`
-	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
+	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
 	Kind *string `pulumi:"kind"`
 	// API Token name
 	Name *string `pulumi:"name"`
@@ -178,7 +178,7 @@ type ApiTokenArgs struct {
 	Description pulumi.StringPtrInput
 	// API Token expiry period in days
 	ExpiryPeriodInDays pulumi.IntPtrInput
-	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
+	// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
 	Kind pulumi.StringPtrInput
 	// API Token name
 	Name pulumi.StringPtrInput
@@ -300,7 +300,7 @@ func (o ApiTokenOutput) ExpiryPeriodInDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ApiToken) pulumi.IntPtrOutput { return v.ExpiryPeriodInDays }).(pulumi.IntPtrOutput)
 }
 
-// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro IP access list. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
+// API Token kind - 'STANDARD' (default) or 'DIRECT*ACCESS'. 'DIRECT*ACCESS' tokens embed their Airflow permissions in the token itself, so they can call the Airflow API directly without going through the Astro control plane. The organization's IP access list applies to these requests only for deployments on dedicated clusters. On standard clusters, a 'DIRECT_ACCESS' token works from any network. The kind cannot be changed after creation - if changing this value, the API Token will be recreated with the new kind
 func (o ApiTokenOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v *ApiToken) pulumi.StringOutput { return v.Kind }).(pulumi.StringOutput)
 }

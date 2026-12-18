@@ -52,8 +52,8 @@ type Cluster struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Cluster node pools
 	NodePools ClusterNodePoolArrayOutput `pulumi:"nodePools"`
-	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
-	PodSubnetRange pulumi.StringPtrOutput `pulumi:"podSubnetRange"`
+	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
+	PodSubnetRange pulumi.StringOutput `pulumi:"podSubnetRange"`
 	// Cluster provider account
 	ProviderAccount pulumi.StringOutput `pulumi:"providerAccount"`
 	// Cluster region - if changed, the cluster will be recreated.
@@ -62,8 +62,8 @@ type Cluster struct {
 	SecondaryVpcCidr pulumi.StringOutput `pulumi:"secondaryVpcCidr"`
 	// Cluster service peering range - required for 'GCP' clusters. If changed, the cluster will be recreated.
 	ServicePeeringRange pulumi.StringPtrOutput `pulumi:"servicePeeringRange"`
-	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
-	ServiceSubnetRange pulumi.StringPtrOutput `pulumi:"serviceSubnetRange"`
+	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
+	ServiceSubnetRange pulumi.StringOutput `pulumi:"serviceSubnetRange"`
 	// Cluster status
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Cluster tenant ID
@@ -160,7 +160,7 @@ type clusterState struct {
 	Name *string `pulumi:"name"`
 	// Cluster node pools
 	NodePools []ClusterNodePool `pulumi:"nodePools"`
-	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
 	PodSubnetRange *string `pulumi:"podSubnetRange"`
 	// Cluster provider account
 	ProviderAccount *string `pulumi:"providerAccount"`
@@ -170,7 +170,7 @@ type clusterState struct {
 	SecondaryVpcCidr *string `pulumi:"secondaryVpcCidr"`
 	// Cluster service peering range - required for 'GCP' clusters. If changed, the cluster will be recreated.
 	ServicePeeringRange *string `pulumi:"servicePeeringRange"`
-	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
 	ServiceSubnetRange *string `pulumi:"serviceSubnetRange"`
 	// Cluster status
 	Status *string `pulumi:"status"`
@@ -224,7 +224,7 @@ type ClusterState struct {
 	Name pulumi.StringPtrInput
 	// Cluster node pools
 	NodePools ClusterNodePoolArrayInput
-	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
 	PodSubnetRange pulumi.StringPtrInput
 	// Cluster provider account
 	ProviderAccount pulumi.StringPtrInput
@@ -234,7 +234,7 @@ type ClusterState struct {
 	SecondaryVpcCidr pulumi.StringPtrInput
 	// Cluster service peering range - required for 'GCP' clusters. If changed, the cluster will be recreated.
 	ServicePeeringRange pulumi.StringPtrInput
-	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
 	ServiceSubnetRange pulumi.StringPtrInput
 	// Cluster status
 	Status pulumi.StringPtrInput
@@ -280,7 +280,7 @@ type clusterArgs struct {
 	IsPrivateNetworkEgressEnabled *bool `pulumi:"isPrivateNetworkEgressEnabled"`
 	// Cluster name
 	Name *string `pulumi:"name"`
-	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
 	PodSubnetRange *string `pulumi:"podSubnetRange"`
 	// Cluster region - if changed, the cluster will be recreated.
 	Region string `pulumi:"region"`
@@ -288,7 +288,7 @@ type clusterArgs struct {
 	SecondaryVpcCidr *string `pulumi:"secondaryVpcCidr"`
 	// Cluster service peering range - required for 'GCP' clusters. If changed, the cluster will be recreated.
 	ServicePeeringRange *string `pulumi:"servicePeeringRange"`
-	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
 	ServiceSubnetRange *string          `pulumi:"serviceSubnetRange"`
 	Timeouts           *ClusterTimeouts `pulumi:"timeouts"`
 	// Cluster type
@@ -325,7 +325,7 @@ type ClusterArgs struct {
 	IsPrivateNetworkEgressEnabled pulumi.BoolPtrInput
 	// Cluster name
 	Name pulumi.StringPtrInput
-	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+	// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
 	PodSubnetRange pulumi.StringPtrInput
 	// Cluster region - if changed, the cluster will be recreated.
 	Region pulumi.StringInput
@@ -333,7 +333,7 @@ type ClusterArgs struct {
 	SecondaryVpcCidr pulumi.StringPtrInput
 	// Cluster service peering range - required for 'GCP' clusters. If changed, the cluster will be recreated.
 	ServicePeeringRange pulumi.StringPtrInput
-	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+	// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
 	ServiceSubnetRange pulumi.StringPtrInput
 	Timeouts           ClusterTimeoutsPtrInput
 	// Cluster type
@@ -521,9 +521,9 @@ func (o ClusterOutput) NodePools() ClusterNodePoolArrayOutput {
 	return o.ApplyT(func(v *Cluster) ClusterNodePoolArrayOutput { return v.NodePools }).(ClusterNodePoolArrayOutput)
 }
 
-// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
-func (o ClusterOutput) PodSubnetRange() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.PodSubnetRange }).(pulumi.StringPtrOutput)
+// Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
+func (o ClusterOutput) PodSubnetRange() pulumi.StringOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.PodSubnetRange }).(pulumi.StringOutput)
 }
 
 // Cluster provider account
@@ -546,9 +546,9 @@ func (o ClusterOutput) ServicePeeringRange() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.ServicePeeringRange }).(pulumi.StringPtrOutput)
 }
 
-// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
-func (o ClusterOutput) ServiceSubnetRange() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.ServiceSubnetRange }).(pulumi.StringPtrOutput)
+// Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
+func (o ClusterOutput) ServiceSubnetRange() pulumi.StringOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.ServiceSubnetRange }).(pulumi.StringOutput)
 }
 
 // Cluster status

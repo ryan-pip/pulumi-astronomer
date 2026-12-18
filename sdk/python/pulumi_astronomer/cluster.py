@@ -61,10 +61,10 @@ class ClusterArgs:
         :param pulumi.Input[_builtins.bool] is_failed_over: Whether the cluster is currently failed over to the DR region. Set to `true` to trigger failover; set to `false` to fail back.
         :param pulumi.Input[_builtins.bool] is_private_network_egress_enabled: Whether Private Network Egress mode is enabled, which disables public Internet connectivity from the cluster's Deployments and metrics exports. For `AWS` clusters only.
         :param pulumi.Input[_builtins.str] name: Cluster name
-        :param pulumi.Input[_builtins.str] pod_subnet_range: Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        :param pulumi.Input[_builtins.str] pod_subnet_range: Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         :param pulumi.Input[_builtins.str] secondary_vpc_cidr: Secondary CIDR for pod networking (AWS only, /16 to /20). Cannot be changed once set.
         :param pulumi.Input[_builtins.str] service_peering_range: Cluster service peering range - required for 'GCP' clusters. If changed, the cluster will be recreated.
-        :param pulumi.Input[_builtins.str] service_subnet_range: Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        :param pulumi.Input[_builtins.str] service_subnet_range: Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         """
         pulumi.set(__self__, "cloud_provider", cloud_provider)
         pulumi.set(__self__, "region", region)
@@ -300,7 +300,7 @@ class ClusterArgs:
     @pulumi.getter(name="podSubnetRange")
     def pod_subnet_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         """
         return pulumi.get(self, "pod_subnet_range")
 
@@ -336,7 +336,7 @@ class ClusterArgs:
     @pulumi.getter(name="serviceSubnetRange")
     def service_subnet_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         """
         return pulumi.get(self, "service_subnet_range")
 
@@ -409,12 +409,12 @@ class _ClusterState:
         :param pulumi.Input['ClusterMetadataArgs'] metadata: Cluster metadata
         :param pulumi.Input[_builtins.str] name: Cluster name
         :param pulumi.Input[Sequence[pulumi.Input['ClusterNodePoolArgs']]] node_pools: Cluster node pools
-        :param pulumi.Input[_builtins.str] pod_subnet_range: Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        :param pulumi.Input[_builtins.str] pod_subnet_range: Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         :param pulumi.Input[_builtins.str] provider_account: Cluster provider account
         :param pulumi.Input[_builtins.str] region: Cluster region - if changed, the cluster will be recreated.
         :param pulumi.Input[_builtins.str] secondary_vpc_cidr: Secondary CIDR for pod networking (AWS only, /16 to /20). Cannot be changed once set.
         :param pulumi.Input[_builtins.str] service_peering_range: Cluster service peering range - required for 'GCP' clusters. If changed, the cluster will be recreated.
-        :param pulumi.Input[_builtins.str] service_subnet_range: Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        :param pulumi.Input[_builtins.str] service_subnet_range: Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         :param pulumi.Input[_builtins.str] status: Cluster status
         :param pulumi.Input[_builtins.str] tenant_id: Cluster tenant ID
         :param pulumi.Input[_builtins.str] type: Cluster type
@@ -705,7 +705,7 @@ class _ClusterState:
     @pulumi.getter(name="podSubnetRange")
     def pod_subnet_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         """
         return pulumi.get(self, "pod_subnet_range")
 
@@ -765,7 +765,7 @@ class _ClusterState:
     @pulumi.getter(name="serviceSubnetRange")
     def service_subnet_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         """
         return pulumi.get(self, "service_subnet_range")
 
@@ -901,11 +901,11 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_failed_over: Whether the cluster is currently failed over to the DR region. Set to `true` to trigger failover; set to `false` to fail back.
         :param pulumi.Input[_builtins.bool] is_private_network_egress_enabled: Whether Private Network Egress mode is enabled, which disables public Internet connectivity from the cluster's Deployments and metrics exports. For `AWS` clusters only.
         :param pulumi.Input[_builtins.str] name: Cluster name
-        :param pulumi.Input[_builtins.str] pod_subnet_range: Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        :param pulumi.Input[_builtins.str] pod_subnet_range: Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         :param pulumi.Input[_builtins.str] region: Cluster region - if changed, the cluster will be recreated.
         :param pulumi.Input[_builtins.str] secondary_vpc_cidr: Secondary CIDR for pod networking (AWS only, /16 to /20). Cannot be changed once set.
         :param pulumi.Input[_builtins.str] service_peering_range: Cluster service peering range - required for 'GCP' clusters. If changed, the cluster will be recreated.
-        :param pulumi.Input[_builtins.str] service_subnet_range: Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        :param pulumi.Input[_builtins.str] service_subnet_range: Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         :param pulumi.Input[_builtins.str] type: Cluster type
         :param pulumi.Input[_builtins.str] vpc_subnet_range: Cluster VPC subnet range. If changed, the cluster will be recreated.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] workspace_ids: Cluster workspace IDs
@@ -1072,12 +1072,12 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[Union['ClusterMetadataArgs', 'ClusterMetadataArgsDict']] metadata: Cluster metadata
         :param pulumi.Input[_builtins.str] name: Cluster name
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterNodePoolArgs', 'ClusterNodePoolArgsDict']]]] node_pools: Cluster node pools
-        :param pulumi.Input[_builtins.str] pod_subnet_range: Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        :param pulumi.Input[_builtins.str] pod_subnet_range: Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         :param pulumi.Input[_builtins.str] provider_account: Cluster provider account
         :param pulumi.Input[_builtins.str] region: Cluster region - if changed, the cluster will be recreated.
         :param pulumi.Input[_builtins.str] secondary_vpc_cidr: Secondary CIDR for pod networking (AWS only, /16 to /20). Cannot be changed once set.
         :param pulumi.Input[_builtins.str] service_peering_range: Cluster service peering range - required for 'GCP' clusters. If changed, the cluster will be recreated.
-        :param pulumi.Input[_builtins.str] service_subnet_range: Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        :param pulumi.Input[_builtins.str] service_subnet_range: Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         :param pulumi.Input[_builtins.str] status: Cluster status
         :param pulumi.Input[_builtins.str] tenant_id: Cluster tenant ID
         :param pulumi.Input[_builtins.str] type: Cluster type
@@ -1268,9 +1268,9 @@ class Cluster(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="podSubnetRange")
-    def pod_subnet_range(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def pod_subnet_range(self) -> pulumi.Output[_builtins.str]:
         """
-        Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         """
         return pulumi.get(self, "pod_subnet_range")
 
@@ -1308,9 +1308,9 @@ class Cluster(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="serviceSubnetRange")
-    def service_subnet_range(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def service_subnet_range(self) -> pulumi.Output[_builtins.str]:
         """
-        Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+        Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
         """
         return pulumi.get(self, "service_subnet_range")
 

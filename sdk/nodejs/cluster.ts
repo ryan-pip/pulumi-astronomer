@@ -110,9 +110,9 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly nodePools: pulumi.Output<outputs.ClusterNodePool[]>;
     /**
-     * Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+     * Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
      */
-    declare public readonly podSubnetRange: pulumi.Output<string | undefined>;
+    declare public readonly podSubnetRange: pulumi.Output<string>;
     /**
      * Cluster provider account
      */
@@ -130,9 +130,9 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly servicePeeringRange: pulumi.Output<string | undefined>;
     /**
-     * Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+     * Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
      */
-    declare public readonly serviceSubnetRange: pulumi.Output<string | undefined>;
+    declare public readonly serviceSubnetRange: pulumi.Output<string>;
     /**
      * Cluster status
      */
@@ -334,7 +334,7 @@ export interface ClusterState {
      */
     nodePools?: pulumi.Input<pulumi.Input<inputs.ClusterNodePool>[] | undefined>;
     /**
-     * Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+     * Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
      */
     podSubnetRange?: pulumi.Input<string | undefined>;
     /**
@@ -354,7 +354,7 @@ export interface ClusterState {
      */
     servicePeeringRange?: pulumi.Input<string | undefined>;
     /**
-     * Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+     * Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
      */
     serviceSubnetRange?: pulumi.Input<string | undefined>;
     /**
@@ -437,7 +437,7 @@ export interface ClusterArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+     * Cluster pod subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
      */
     podSubnetRange?: pulumi.Input<string | undefined>;
     /**
@@ -453,7 +453,7 @@ export interface ClusterArgs {
      */
     servicePeeringRange?: pulumi.Input<string | undefined>;
     /**
-     * Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated.
+     * Cluster service subnet range - required for 'GCP' clusters. If changed, the cluster will be recreated. Not configurable for 'AZURE' clusters, where it is computed: Astronomer sets it when it moves a cluster to Cilium.
      */
     serviceSubnetRange?: pulumi.Input<string | undefined>;
     timeouts?: pulumi.Input<inputs.ClusterTimeouts | undefined>;
